@@ -9,8 +9,8 @@ checksums = [
   {
     package: "decidim-core",
     files: {
-      "/app/serializers/decidim/exporters/open_data_blocked_user_serializer.rb" => "f7937948950748c6bd172ba443c9fa86", # fall back to the latest UserBlock when block_id is missing (users blocked with 0.27.3)
-      "/app/serializers/decidim/exporters/open_data_moderation_serializer.rb" => "fc864db582f525d507eda9b206f1489d" # empty reported_url when the reported content cannot be loaded (removed modules, trashed components)
+      "/app/serializers/decidim/exporters/open_data_blocked_user_serializer.rb" => "7ba49655ba28e9073ec2769e523db9f9", # fall back to the latest UserBlock when block_id is missing (users blocked with 0.27.3)
+      "/app/serializers/decidim/exporters/open_data_moderation_serializer.rb" => "025ad3285a8e19cafe6fa8b5291d7995" # empty reported_url when the reported content cannot be loaded (removed modules, trashed components)
     }
   }
 ]
