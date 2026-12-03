@@ -4,6 +4,7 @@ on: [push]
 env:
   RUBY_VERSION: 3.4.7
   NODE_VERSION: 22.14.0
+  CHROME_VERSION: 151.0.7922.108
 
 jobs:
   tests:
@@ -37,7 +38,15 @@ jobs:
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler-cache: true
-      - uses: nanasess/setup-chromedriver@v2
+      - name: Install Chrome ${{ env.CHROME_VERSION }}
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y libu2f-udev
+          wget --no-verbose -O /tmp/chrome.deb https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${{ env.CHROME_VERSION }}-1_amd64.deb
+          sudo DEBIAN_FRONTEND=noninteractive dpkg -i /tmp/chrome.deb
+          rm /tmp/chrome.deb
+      - uses: nanasess/setup-chromedriver@v3
+        with:
+          chromedriver-version: ${{ env.CHROME_VERSION }}
       - uses: actions/setup-node@v3
         with:
           node-version: ${{ env.NODE_VERSION }}
